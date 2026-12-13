@@ -4,6 +4,8 @@ plugins {
 }
 
 val modernRuntime = providers.gradleProperty("modernRuntime").orNull == "true"
+// Installs next to a published build instead of replacing it and its pairing.
+val sideBySide = providers.gradleProperty("sideBySide").orNull == "true"
 
 android {
     namespace = "ai.muse.gadgeteverywhere"
@@ -18,6 +20,7 @@ android {
         targetSdk = 35
         versionCode = 6
         versionName = if (modernRuntime) "0.4.0-beta.2-modern" else "0.4.0-beta.2"
+        manifestPlaceholders["appLabel"] = if (sideBySide) "Muse Gadget DEV" else "@string/app_name"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             // One APK for every Android device. Python 3.11 is the newest
@@ -50,6 +53,9 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (sideBySide) applicationIdSuffix = ".dev"
+        }
         release {
             isMinifyEnabled = false
             if (releaseStore != null) signingConfig = signingConfigs.getByName("production")
