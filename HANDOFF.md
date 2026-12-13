@@ -26,9 +26,9 @@ With `-PsideBySide=true`, the debug build becomes a separate app: package `ai.mu
 - Samsung Galaxy Tab S7 (SM-T870), Android 13, 64-bit ARM. The owner was holding it upright when tested.
 - "Muse Gadget DEV" 0.4.0-beta.2 is installed and opens to its Home page.
 - The old 0.3.0 app was uninstalled at the owner's request, along with its Muse pairing.
-- When last checked, the DEV app's service was not running. Pairing it with Muse has not been confirmed.
+- When last checked, the DEV app's service was not running. It is not paired with Muse yet: the owner will do that later, so do not push for it.
 
-To pair: open the app, tap **Pair with Muse**, save an SDK token from [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens), tap **Open setup**, then add the device in the Muse phone app. Afterwards, tap **Start service** on Home. The owner enters the token; never ask for it in chat or commit it.
+When the owner is ready to pair: open the app, tap **Pair with Muse**, save an SDK token from [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens), tap **Open setup**, then add the device in the Muse phone app. Afterwards, tap **Start service** on Home. The owner enters the token; never ask for it in chat or commit it.
 
 Uninstalling the DEV app erases its pairing and data. If an install fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, stop and ask. Do not uninstall to get past it.
 
@@ -68,9 +68,9 @@ Read the address and port from the Wireless debugging page. The port changes whe
 
 ## Local changes that are not pushed
 
-Android Studio appears to have made these in the owner's local copy:
+These are in the owner's local copy, from using Android Studio:
 
-- `build.gradle.kts`: Android Gradle Plugin changed from 9.2.1 to 9.5.3. **Not tested.** The working builds used 9.2.1. If a build fails, check this first, and ask before keeping or undoing it.
+- `build.gradle.kts`: Android Gradle Plugin updated from 9.2.1 to 9.5.3. The owner accepted this update when Android Studio offered it, so keep it. **No build has been tested with it yet**; the working builds used 9.2.1. If a build fails, check this first.
 - `gradle/gradle-daemon-jvm.properties`: asks Gradle to run on Java 25. The project is documented for JDK 17. Not reviewed.
 - `.idea/`: Android Studio's own project settings.
 
@@ -85,7 +85,7 @@ Android Studio appears to have made these in the owner's local copy:
 | Python tests | Not run: they need Linux, macOS or WSL |
 | Lint and Android device tests | Not run |
 | Modern build (Python 3.13) | Not tried |
-| Muse pairing and commands in the DEV app | Not confirmed |
+| Muse pairing and commands in the DEV app | Not yet; the owner will pair later |
 | GitHub Actions on this fork | No run has started. The owner may need to enable workflows in the Actions tab. |
 
 ## How the UI works today
@@ -98,6 +98,5 @@ Android Studio appears to have made these in the owner's local copy:
 ## Next steps
 
 1. Ask the owner what they want to change first.
-2. Confirm whether the DEV app is paired with Muse.
-3. Decide with the owner what to do about the Android Gradle Plugin upgrade.
-4. Get GitHub Actions running, so the Python tests run on Linux.
+2. Check that the app still builds with Android Gradle Plugin 9.5.3, then commit the update.
+3. Get GitHub Actions running, so the Python tests run on Linux.
